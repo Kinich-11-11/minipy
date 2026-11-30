@@ -1,0 +1,13 @@
+[
+  {"name":"loop-reference-distinct-rows","code":"a=[{'x':1},{'x':2}]\nfor x in a:\n    x['y']=3\nprint(a)"},
+  {"name":"loop-rebinding-does-not-copy-first-row","code":"a=[[1],[2]]\nfor x in a:\n    x.append(9)\nprint(a)\nprint(x)"},
+  {"name":"comprehension-slices-are-independent","code":"a=[[1,2],[3,4]]\nb=[row[:] for row in a]\nb[0][1]=9\nprint(a,b)"},
+  {"name":"dict-setdefault-reference-hit-and-miss","code":"d={}\na=d.setdefault('k',[])\na.append(7)\nb=d.setdefault('k',[])\nb.append(8)\nprint(d,a,b)"},
+  {"name":"dict-setdefault-object-attribute","code":"class C:\n    def __init__(self):\n        self.d={}\n    def f(self):\n        a=self.d.setdefault('k',[])\n        a.append(7)\nc=C()\nc.f()\nprint(c.d)"},
+  {"name":"integer-bit-length-values","code":"for x in [0,1,-4,255,256]:\n    print(x.bit_length())"},
+  {"name":"literal-unpacking-markers","code":"def f(*args):\n    print(args)\nf('*','**')\nf(*[1,2])"},
+  {"name":"constructor-keyword-argument","code":"class C:\n    def __init__(self,t=2):\n        self.t=t\nprint(C(t=3).t)"},
+  {"name":"formatted-token-method-receiver","code":"class C:\n    def __init__(self):\n        self.x=[]\n    def f(self,a):\n        self.x.append(f'abc{a}')\nc=C()\nc.f(5)\nprint(c.x)\nprint(f'\\nvalue={5}')"},
+  {"name":"attribute-index-tuple-swap","code":"class C:\n    def __init__(self):\n        self.heap=[1,2]\n    def f(self):\n        self.heap[0],self.heap[1]=self.heap[1],self.heap[0]\nc=C()\nc.f()\nprint(c.heap)"},
+  {"name":"deque-nested-receiver","code":"from collections import deque\nclass Q:\n    def __init__(self):\n        self.x=deque()\n    def f(self):\n        self.x.append(1)\n        return self.x.popleft()\nq=Q()\nprint(q.f())"}
+]
