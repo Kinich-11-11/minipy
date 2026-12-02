@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {zipRead,zipWrite}=require('../../_work/sb3lib.js');
+const {validate}=require('../validate.cjs');
+const patch=require('../patches/report-repairs-round3.cjs');
+const [inputPath,outputPath]=process.argv.slice(2);
+assert(inputPath&&outputPath);assert.notEqual(path.resolve(inputPath),path.resolve(outputPath));
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+assert.equal(hash(fs.readFileSync(inputPath)),'a5256690b865c5a607e6f528cd5186f00d326a21dc8b73216e7ae8ab89e7e69d');
+const entries=zipRead(inputPath),json=entries.find(x=>x.name==='project.json'),p=JSON.parse(json.data);
+const changes=patch.apply(p);validate(p,entries);
+p.meta.agent='MiniPy v5.4 + third regression repairs';json.data=Buffer.from(JSON.stringify(p));zipWrite(entries,outputPath);
+console.log(JSON.stringify({changes,sha256:hash(fs.readFileSync(outputPath)),bytes:fs.statSync(outputPath).size},null,2));
