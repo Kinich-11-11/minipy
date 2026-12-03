@@ -19,6 +19,25 @@ function expected(c){
   assert(!r.error); const s=r.stdout.replace(/\r\n/g,'\n');
   return {out:s.replace(/\n$/,'').split('\n').flatMap(l=>l.match(/.{1,26}/gu)||['']),error:r.status===0?'':r.stderr.trimEnd().split(/\r?\n/).at(-1)};
 }
+// The original async programs print wall-clock elapsed time. Compare all
+// deterministic output, including start/completion ordering and results,
+// exactly; validate the measured time separately, rather than requiring
+// an identical clock reading on two different interpreters.
+function timingCheck(c,r,expectedResult){
+  if(![5,11,20].includes(c.id))return null;
+  function parse(lines){
+    const blank=lines.indexOf('');
+    const results=lines.findIndex((line,index)=>index>blank&&/^(Results:|结果:)/.test(line));
+    if(blank<0||results<=blank+1)return null;
+    const line=lines.slice(blank+1,results).join('');
+    const match=line.match(/^(All tasks done, elapsed: |所有任务完成，耗时 )(\d+(?:\.\d+)?)s$/);
+    return match&&{seconds:Number(match[2]),before:lines.slice(0,blank+1),after:lines.slice(results),label:match[1]};
+  }
+  const actual=parse(r.out),exp=parse(expectedResult.out);
+  if(!actual||!exp)return {pass:false,reason:'missing elapsed time or results'};
+  const correctOutput=JSON.stringify([actual.before,actual.after,actual.label])===JSON.stringify([exp.before,exp.after,exp.label]);
+  return {pass:Boolean(correctOutput&&r.state.finished&&r.state.sourceIntact&&Object.values(r.state.frames).every(v=>v===0)&&!r.error&&actual.seconds>=2.75&&actual.seconds<=exp.seconds*4),actualSeconds:actual.seconds,expectedSeconds:exp.seconds,correctOutput};
+}
 (async()=>{
  const runs=[];
  for (const c of cases){
@@ -35,7 +54,7 @@ function expected(c){
        return orig(args,util);
      };
    }
-   try {const r=sess.run(c,exp);runs.push({id:c.id,...r});fs.writeFileSync(resultPath,JSON.stringify(runs,null,2)+'\n');console.error(`${c.id}: ${r.pass?'PASS':'FAIL'} ${r.ms}ms ${r.error} line=${r.line} ${JSON.stringify(r.out.slice(-4))}`);}
+   try {const r=sess.run(c,exp),timing=timingCheck(c,r,exp);runs.push({id:c.id,...r,...(timing?{timing}:{})});fs.writeFileSync(resultPath,JSON.stringify(runs,null,2)+'\n');console.error(`${c.id}: ${r.pass?'PASS':timing?.pass?'PASS-TIMING':'FAIL'} ${r.ms}ms ${r.error} line=${r.line} ${JSON.stringify(r.out.slice(-4))}`);}
    finally{sess.vm.quit();}
  }
 })().catch(e=>{console.error(e);process.exit(2)});
