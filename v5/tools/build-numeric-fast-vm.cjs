@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {zipRead,zipWrite}=require('../../_work/sb3lib.js');
+const {validate}=require('../validate.cjs');
+const patch=require('../patches/numeric-fast-vm.cjs');
+const [inputPath,outputPath]=process.argv.slice(2);assert(inputPath&&outputPath);assert.notEqual(path.resolve(inputPath),path.resolve(outputPath));
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+assert.equal(hash(fs.readFileSync(inputPath)),'e1a1f17e180acc35d61cdcc8af7af19a9ed83dc9233fbc49a321fed2f226b529');
+const entries=zipRead(inputPath),json=entries.find(x=>x.name==='project.json'),p=JSON.parse(json.data);
+const changes=patch.apply(p);validate(p,entries);p.meta.agent='MiniPy v5.4 + guarded numeric VM';json.data=Buffer.from(JSON.stringify(p));zipWrite(entries,outputPath);
+console.log(JSON.stringify({changes,sha256:hash(fs.readFileSync(outputPath)),bytes:fs.statSync(outputPath).size},null,2));
