@@ -33,10 +33,69 @@ if(report!=='probes'){
     print_lines:`print('abcdefghijklmnopqrstuvwxyz\\n')\nprint('\\nend\\n')\nprint('a'*26+'\\n'+'b'*26+'\\n')\nprint()`,
     super_fmt:`class A:\n    def __init__(self,x):\n        self.x=x\nclass B(A):\n    def __init__(self,x):\n        super().__init__('{}'.format(x))\n        self.y=x\nb=B(7)\nprint(b.x,b.y)`,
   };
-  // Unresolved probes stay available by explicit name, but are excluded
-  // from the default passing regression suite.
-  const unresolved=new Set(['tuple_gen','tuple_gen_map','closure_self']);
-  for(const [name,code] of Object.entries(probes))if(selection!=='all'||!unresolved.has(name))cases[name]={name,code};
+  Object.assign(probes,{
+    lexical_receiver_repeated:`class A:
+    def __init__(self,x):
+        self.x=x
+    def make(self):
+        def handler():
+            return str(self.x)
+        return handler
+class B:
+    def __init__(self):
+        self.x=9
+    def run(self,fn):
+        print(fn(),self.x)
+a=A(7)
+f=a.make()
+b=B()
+b.run(f)
+b.run(f)`,
+    nested_sequence_compare:`a=[((1,2),3),((1,),5),((1,2),1),((1,3),0)]
+print(sorted(a))`,
+    function_attribute_reference:`def decorator(f):
+    cache={}
+    def wrap(x):
+        cache[x]=f(x)
+        return cache[x]
+    wrap.cache=cache
+    return wrap
+@decorator
+def f(x):
+    return x+1
+print(f(3),f.cache)
+print(f(9),f.cache)`,
+    remove_object_equality:`class Item:
+    def __init__(self,x):
+        self.x=x
+    def __eq__(self,other):
+        return self.x==other.x
+a=[Item(1),Item(2),Item(3)]
+a.remove(Item(2))
+print([x.x for x in a])`,
+    exception_alias:`def f(types):
+    try:
+        raise ValueError('bad')
+    except types as e:
+        print(str(e))
+f((TypeError,ValueError))`,
+    decorator_factory:`def deco(n):
+    def apply(f):
+        def wrap(x):
+            return f(x)*n
+        return wrap
+    return apply
+@deco(3)
+@deco(2)
+def f(x):
+    return x+1
+print(f(4))`,
+    trailing_literal_comma:`def f(xs, y):
+    return xs,y
+print(f([1,2,],3))
+print(f([[1,], [2,3,],],4))`,
+  });
+  for(const [name,code] of Object.entries(probes))cases[name]={name,code};
 }
 console.log=console.warn=()=>{};
 (async()=>{const results=[];for(const c of Object.values(cases)){
