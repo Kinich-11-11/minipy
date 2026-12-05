@@ -1,0 +1,20 @@
+[
+  {"name":"parallel fresh, shared, and chained lists","code":"a,b=[],[]\na.append(1)\nprint(a,b)\nx=[]\na,b=x,x\nb.append(3)\nprint(x,a,b)\na=b=[]\na.append(2)\nprint(a,b)"},
+  {"name":"parallel assignment snapshots RHS and target names","code":"def inner():\n    a,b=4,5\n    return a+b\nx,y=1,2\nx,y=inner(),x\nprint(x,y)\nx,y=y,x\nprint(x,y)"},
+  {"name":"failed RHS does not partially bind","code":"a,b=7,8\ntry:\n    a,b=[],1/0\nexcept ZeroDivisionError:\n    print(a,b)"},
+  {"name":"scalar subscript pop executes once","code":"s=[0,1,2]\nh=[3,5,7]\nx=h[s.pop()]\nprint(x,s)"},
+  {"name":"mutable subscript call keeps reference without replay","code":"class A:\n    def __init__(self):\n        self.n=0\n    def index(self):\n        self.n+=1\n        return 0\na=A()\nrows=[[1]]\nx=rows[a.index()]\nx.append(2)\nprint(rows,a.n)"},
+  {"name":"nested join keeps separator and formatting","code":"rows=[[1,8],[4,2]]\nprint(chr(10).join(' '.join(str(v).rjust(2) for v in row) for row in rows))"},
+  {"name":"named generator callback preserves receiving method","code":"g=(str(x).rjust(2) for x in [7,8])\nprint(' / '.join(g))\nprint(list(g))"},
+  {"name":"tuple generator does not overwrite outer names or aliases","code":"a=['old']\nb=a\nn=99\nprint('-'.join(a*n for a,n in [('x',2),('z',1)]))\na.append(2)\nprint(n,b,a)"},
+  {"name":"new tuple targets do not leak","code":"print(''.join(x*n for x,n in [('a',2)]))\nprint(n)"},
+  {"name":"empty join and non-string element diagnostics","code":"print('x'.join(str(v) for v in []))\nprint('y'.join(v for v in ['ok',2]))"},
+  {"name":"tuple target arity errors","code":"print(''.join(a+b for a,b in [('x','y','z')]))"},
+  {"name":"tuple target on non-iterable","code":"print(''.join(a+b for a,b in [4]))"},
+  {"name":"tuple target accepts string pairs","code":"print('-'.join(b+a for a,b in ['ab','cd']))"},
+  {"name":"custom iterable feeds join","code":"class Words:\n    def __iter__(self):\n        yield 'a'\n        yield 'b'\nprint('/'.join(x.upper() for x in Words()))"},
+  {"name":"equals and brackets in quoted tokens are data","code":"line='a=b'\nif '=' in line:\n    print('found')\nx=['=']\nprint(x)\nprint('(', 1, ']')"},
+  {"name":"unpacked calls in arithmetic expressions","code":"def f(a,b):\n    return a-b\nx=(9,2)\ny=(4,3)\nprint(f(*x)-f(*y), f(*y))"},
+  {"name":"assignment expression evaluates once and binds mutable RHS","code":"seen=[]\ndef once():\n    seen.append(1)\n    return 3\nprint(x:=once(),x,seen)\nq=[]\nprint(w:=q)\nw.append(1)\nprint(q,w)"},
+  {"name":"extrema over tuples compare every element","code":"xs=[(0,0),(0,1),(4,2),(2,3),(-1,4)]\nprint(max(xs),min(xs))"}
+]
