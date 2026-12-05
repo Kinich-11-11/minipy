@@ -72,7 +72,27 @@ function zipWrite(entries, outPath) {
   end.writeUInt32LE(cdBuf.length, 12);
   end.writeUInt32LE(offset, 16);
   end.writeUInt16LE(0, 20);
-  fs.writeFileSync(outPath, Buffer.concat([...chunks, cdBuf, end]));
+  const buf = Buffer.concat([...chunks, cdBuf, end]);
+  // Publish atomically: an interrupted build must never leave a truncated .sb3
+  // behind whose tail is missing the end-of-central-directory record.
+  const tmp = `${outPath}.${process.pid.toString(36)}.tmp`;
+  fs.writeFileSync(tmp, buf);
+  try {
+    const size = fs.statSync(tmp).size;
+    if (size !== buf.length) throw new Error(`short write ${tmp}: ${size}/${buf.length}`);
+    const fd = fs.openSync(tmp, 'r');
+    try {
+      const tail = Buffer.alloc(22);
+      if (size < 22 || fs.readSync(fd, tail, 0, 22, size - 22) !== 22 || tail.readUInt32LE(0) !== 0x06054b50)
+        throw new Error(`missing end-of-central-directory in ${tmp}`);
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch (err) {
+    try { fs.unlinkSync(tmp); } catch {}
+    throw err;
+  }
+  fs.renameSync(tmp, outPath);
 }
 function zipRead(filePath) {
   const buf = Buffer.isBuffer(filePath) ? filePath : fs.readFileSync(filePath);
