@@ -17,9 +17,12 @@ const version = () => spawnSync(python, ['--version'], { encoding: 'utf8' }).std
 const wrap = (lines) => lines.flatMap((l) => l.match(/.{1,26}/gu) || ['']);
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function oracle(c) {
-  if (c.expectedLines) return { out: wrap(c.expectedLines), error: c.error || '' };
+  // Historical archives store 26-column physical rows; keep the existing
+  // oracle contract while also retaining logical lines for scrollable builds.
+  const result = (lines, error) => Object.defineProperty({out:wrap(lines),error}, 'logicalOut', {value:lines});
+  if (c.expectedLines) return result(c.expectedLines,c.error || '');
   if ('stdout' in c)
-    return { out: wrap(c.stdout === '' ? [] : c.stdout.split('\n')), error: c.error || '' };
+    return result(c.stdout === '' ? [] : c.stdout.split('\n'),c.error || '');
   const r = spawnSync(python, ['-X', 'utf8', '-c', c.code], {
     encoding: 'utf8',
     timeout: 10000,
@@ -28,10 +31,7 @@ function oracle(c) {
   if (r.error || r.signal || (!r.stderr.trim() && r.status !== 0))
     throw Error(`CPython ${c.name}: ${r.error || r.status}`);
   const text = r.stdout.replace(/\r\n/g, '\n');
-  return {
-    out: wrap(text ? text.replace(/\n$/, '').split('\n') : []),
-    error: r.status === 0 ? '' : r.stderr.trimEnd().split(/\r?\n/).at(-1),
-  };
+  return result(text ? text.replace(/\n$/, '').split('\n') : [],r.status === 0 ? '' : r.stderr.trimEnd().split(/\r?\n/).at(-1));
 }
 const suites = {
   report: '_work/v41/v253/report-cases.json',
@@ -223,7 +223,7 @@ async function session(archive, profile = false) {
       state.sourceIntact &&
       Object.values(state.frames).every((v) => v === 0) &&
       (!pathState || (pathState.depth===0 && pathState.stack===0 && pathState.temporaries.length===0)) &&
-      eq(expected.out, out) &&
+      (s.ohscroll ? (expected.logicalOut ? eq(expected.logicalOut,out) : eq(expected.out,out)||eq(expected.out,wrap(out))) : eq(expected.out, out)) &&
       expected.error === error &&
       (!c.map || eq(c.map, map)) &&
       (!c.line || line === c.line);
@@ -244,7 +244,7 @@ async function session(archive, profile = false) {
               .slice(0, 16),
           }
         : {}),
-      ...(!pass ? { expected } : {}),
+      ...(!pass ? { expected: s.ohscroll&&expected.logicalOut ? {...expected,out:expected.logicalOut} : expected } : {}),
     };
   }
   return { vm, run, bootMs, sha256: hash(buf) };

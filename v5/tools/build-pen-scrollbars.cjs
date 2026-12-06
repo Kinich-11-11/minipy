@@ -1,0 +1,17 @@
+'use strict';
+const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict'), crypto=require('node:crypto');
+const {zipRead,zipWrite}=require('../../_work/sb3lib.js');
+const {validate}=require('../validate.cjs');
+const patch=require('../patches/pen-scrollbars.cjs');
+const [input,output]=process.argv.slice(2);
+assert(input&&output,'usage: node v5/tools/build-pen-scrollbars.cjs INPUT.sb3 OUTPUT.sb3');
+assert.notEqual(path.resolve(input),path.resolve(output));
+const hash=buf=>crypto.createHash('sha256').update(buf).digest('hex');
+assert.equal(hash(fs.readFileSync(input)),'5d140d140294278044a76174ead58f038d719243fe9d5eb0f075369e0749be44','requires v5.4 round13');
+const entries=zipRead(input), entry=entries.find(e=>e.name==='project.json'), project=JSON.parse(entry.data);
+const changes=patch.apply(project,entries);
+validate(project,entries);
+project.meta.agent='MiniPy v5.4 round13 / pen-scrollbars';
+entry.data=Buffer.from(JSON.stringify(project));
+zipWrite(entries,output);
+console.log(JSON.stringify({changes,sha256:hash(fs.readFileSync(output)),bytes:fs.statSync(output).size},null,2));

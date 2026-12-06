@@ -42,9 +42,9 @@ function unique(items, label) {
 }
 // Thin domain vocabulary over v4's makeBuilder. Each patch owns a stable ID stream.
 class Graph {
-  constructor(project, scope) {
+  constructor(project, scope, target = 'Interpreter') {
     this.project = project;
-    this.t = project.targets.find((t) => t.name === 'Interpreter');
+    this.t = project.targets.find((t) => t.name === target);
     this.b = this.t.blocks;
     let seed = createHash('sha256').update(scope).digest().readUInt32BE();
     this.gen = makeBuilder(project, {
