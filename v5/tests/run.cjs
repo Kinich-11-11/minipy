@@ -44,6 +44,7 @@ const suites = {
   objects: 'v5/tests/objects.json',
   aliases: 'v5/tests/aliases.json',
   'round11-boundaries': 'v5/tests/round11-boundaries.json',
+  'round13-boundaries': 'v5/tests/round13-boundaries.json',
   dictviews: 'v5/tests/dictviews.json',
   'dictviews-boundaries': 'v5/tests/dictviews-boundaries.json',
   nestedrefs: 'v5/tests/nestedrefs.json',

@@ -1,0 +1,12 @@
+[
+  {"name":"references in enclosing comprehensions","code":"rows=[[1,2],[3,4]]\ncols=[[5,7],[6,8]]\nprint([[row for col in cols] for row in rows])\nprint([[sum(a*b for a,b in zip(row,col)) for col in cols] for row in rows])\nprint(rows,cols)"},
+  {"name":"starred stored builtin nested in tuple assignment","code":"d={'abs':abs}\ndef f(n):\n    if n<0:\n        return d['abs'](*[f(a) for a in [-n]])\n    return n\ndef pair():\n    a,b=f(1),f(-5)\n    print(a,b)\npair()"},
+  {"name":"tuple arity error","code":"print(''.join(a+b for a,b in [('x','y','z')]))"},
+  {"name":"single quoted dot list literal","code":"board=['.']*9\nboard[0]='X'\nprint(board)\nprint(['.']*3)"},
+  {"name":"generator context protocol","code":"def f():\n    yield 1\nwith f() as v:\n    print(v)"},
+  {"name":"bound method positional arity","code":"class C:\n    def f(self):\n        pass\nC().f(1)"},
+  {"name":"unbound excess positional arity","code":"def f():\n    pass\nf(1)"},
+  {"name":"JSON indentation formatting and Unicode","code":"import json\nx={'name':'Alice','tags':['a','b'],'empty':{}}\nprint(json.dumps(x,ensure_ascii=False,indent=2))\nprint(json.dumps(x,indent='\\t'))\nprint(json.dumps(['中文','\\n','\"x\"','é']))\nprint(json.dumps(['中文'],ensure_ascii=False))\nprint(json.loads(json.dumps(x))==x)"},
+  {"name":"regex escaped class members and ranges","code":"import re\nprint(re.findall(r'[\\w.+-]+@[\\w-]+\\.[\\w.]+','a@foo.com b@bar.org'))\nprint(re.findall(r'[^\\d]+','12abc34DEF'))\nprint(re.findall(r'[\\D]+','12abc34DEF'))\nprint(re.findall(r'[a-c]+','ABabcxyz'))\nprint(re.findall(r'[\\]\\-]+','a]-b'))"},
+  {"name":"imported datetime classes and aliases","code":"from datetime import datetime as DT, timedelta as TD\nfrom datetime import date\nnow=DT(2024,2,28,15,9,0)\nprint(now.strftime('%Y-%m-%d %H:%M:%S'))\nprint((now+TD(days=2)).date())\nprint(date(2024,2,28)+TD(days=2))"}
+]
