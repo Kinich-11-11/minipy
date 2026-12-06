@@ -194,13 +194,21 @@ async function session(archive, profile = false) {
     let out = raw,
       line = null;
     if (error) {
-      const at = raw.findLastIndex((x) => /^Line \d+: /.test(x));
-      if (
-        at >= 0 &&
-        raw.slice(at).join('') === `Line ${Number(raw[at].match(/^Line (\d+)/)[1])}: ${error}`
-      ) {
-        line = Number(raw[at].match(/^Line (\d+)/)[1]);
-        out = raw.slice(0, at);
+      const traceAt = raw.lastIndexOf('Traceback (most recent call last):');
+      if (traceAt >= 0) {
+        const trace = raw.slice(traceAt);
+        const lastFrame = trace.findLast((x) => /^\s*File "<minipy>", line \d+, in /.test(x));
+        if (lastFrame) line = Number(lastFrame.match(/, line (\d+), in /)[1]);
+        out = raw.slice(0, traceAt);
+      } else {
+        const at = raw.findLastIndex((x) => /^Line \d+: /.test(x));
+        if (
+          at >= 0 &&
+          raw.slice(at).join('') === `Line ${Number(raw[at].match(/^Line (\d+)/)[1])}: ${error}`
+        ) {
+          line = Number(raw[at].match(/^Line (\d+)/)[1]);
+          out = raw.slice(0, at);
+        }
       }
     }
     const state = {
