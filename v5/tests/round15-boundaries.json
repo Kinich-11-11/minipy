@@ -1,0 +1,14 @@
+[
+  {"name":"decoded container defaults","code":"VALUES=[1,2]\ndef f(items=VALUES): return items\ndef g(items=('a','b')): return items\nprint(f(),g())"},
+  {"name":"mutable default persists across calls","code":"def f(x=[]):\n    x.append(1)\n    return x\nprint(f())\nprint(f())"},
+  {"name":"user callback assigned filter pipeline","code":"def f(nums):\n    squares=map(lambda x:x*x,nums)\n    kept=list(filter(lambda v:v%2==0,squares))\n    return kept\nprint(f([1,2,3,4]))"},
+  {"name":"native descriptor map","code":"print(list(map(str.upper,['a','b'])))\nprint(list(map(str.lower,['A','B'])))"},
+  {"name":"iterator any and all","code":"def p(x): return x>0\nprint(all(map(p,[1,2])))\nprint(all(map(p,[-1,2])))\nprint(any(map(p,[-1,2])))\nprint(any(map(p,[])))"},
+  {"name":"dictionary bound method key","code":"d={'a':1,'b':3,'c':2}\nprint(max(d,key=d.get))\nprint(sorted(d,key=d.get))"},
+  {"name":"optional minmax default","code":"print(max((x*x for x in range(3)),default=-1))\nprint(min([],default=99))\nprint(max([3,4],default=999))"},
+  {"name":"starred dictionary views into set union","code":"d={'a':{1,2},'b':{2,3}}\nprint(sorted(set().union(*d.values())))\nprint(sorted({1,2}.union([3],(4,))))"},
+  {"name":"set difference update","code":"x={1,2,3}\nx.difference_update([2])\nprint(sorted(x))"},
+  {"name":"numeric conversions boolean and int strings","code":"print('%d %.2f'%(True,False))\nprint(int(2.5),int('42'))\ntry:\n    int('0.75')\nexcept ValueError:\n    print('invalid integer')"},
+  {"name":"function metadata custom name and docstring","code":"def original(x):\n    \"a docstring\"\n    return x\nprint(original.__name__,original.__doc__)\noriginal.__name__='renamed'\nprint(original.__name__)"},
+  {"name":"sorted lazy iterable key","code":"print(sorted((x for x in [3,1,2]),key=lambda x:x))"}
+]
