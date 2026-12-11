@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const {zipRead,zipWrite}=require('../../_work/sb3lib.js');
+const {validate}=require('../validate.cjs');
+const patch=require('../patches/report-repairs-round17.cjs');
+const [input,output]=process.argv.slice(2);
+assert(input&&output,'usage: node v5/tools/build-report-repairs-round17.cjs INPUT.sb3 OUTPUT.sb3');
+assert.notEqual(path.resolve(input),path.resolve(output));
+const digest=x=>createHash('sha256').update(x).digest('hex');
+assert.equal(digest(fs.readFileSync(input)),'008f52f9fba774e4b8674cc4e879e885303ea545c47724366615cd3133b8f8f3','requires v5.4 round16');
+const entries=zipRead(input),entry=entries.find(e=>e.name==='project.json'),project=JSON.parse(entry.data);
+const changes=patch.apply(project);
+validate(project,entries);
+project.meta.agent='MiniPy v5.4 / common regression repairs round17';
+entry.data=Buffer.from(JSON.stringify(project));
+zipWrite(entries,output);
+console.log(JSON.stringify({changes,sha256:digest(fs.readFileSync(output)),bytes:fs.statSync(output).size},null,2));
