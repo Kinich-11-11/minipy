@@ -1,0 +1,52 @@
+[
+  {
+    "name": "mutable children retain identity",
+    "code": "a = [1]\nd = {\"old\": 2}\nitems = [a, d]\na.append(3)\nd[\"new\"] = 7\nprint(items[0], items[1][\"new\"])",
+    "stdout": "[1, 3] 7"
+  },
+  {
+    "name": "same contents, different objects",
+    "code": "a = [[], []]\na[0].append(9)\nprint(a)",
+    "stdout": "[[9], []]"
+  },
+  {
+    "name": "temporary output callable",
+    "code": "def echo(*args):\n    events.append(args[0])\nclass Holder:\n    pass\nh = Holder()\nevents = []\nh.saved = print\nglobals()[\"print\"] = echo\nprint(\"one\")\nglobals()[\"print\"] = h.saved\nprint(events)",
+    "stdout": "['one']"
+  },
+  {
+    "name": "global write from function",
+    "code": "def replace():\n    globals()[\"answer\"] = 12\nreplace()\nprint(answer)",
+    "stdout": "12"
+  },
+  {
+    "name": "divisor sum with trailing blank lines",
+    "code": "def fold(bound):\n    score = 0\n    k = 1\n    while k < bound:\n        if bound % k == 0:\n            score += k\n        k += 1\n    return score\n\n\nprint(fold(1), fold(6), fold(25), fold(36))",
+    "stdout": "0 6 6 55"
+  },
+  {
+    "name": "guard must reject changed loop stride",
+    "code": "def fold(bound):\n    score = 0\n    k = 1\n    while k < bound:\n        if bound % k == 0:\n            score += k\n        k += 2\n    return score\nprint(fold(24))",
+    "stdout": "4"
+  },
+  {
+    "name": "skip inert steps preserves boundary and break",
+    "code": "def scan(limit):\n    d = 2\n    while d * d <= limit:\n        if limit % d == 0:\n            break\n        d += 1\n    return d\nprint(scan(97), scan(91), scan(25), scan(2))",
+    "stdout": "10 7 5 2"
+  },
+  {
+    "name": "guard must reject distinct operands",
+    "code": "a = 2\nb = 3\nn = 49\nwhile a * b <= n:\n    if n % a == 0:\n        break\n    a += 2\nprint(a)",
+    "stdout": "18"
+  },
+  {
+    "name": "binary loop publishes all live results",
+    "code": "power = 13\nresult = 1\nbase = 3\nmod = 17\nwhile power:\n    if power & 1:\n        result = result * base % mod\n    base = base * base % mod\n    power >>= 1\nprint(result, base, power)",
+    "stdout": "12 1 0"
+  },
+  {
+    "name": "binary loop zero and modulus one",
+    "code": "e = 10\nr = 1\nx = 0\nm = 1\nwhile e:\n    if e & 1:\n        r = r * x % m\n    x = x * x % m\n    e >>= 1\nprint(e, r, x)",
+    "stdout": "0 0 0"
+  }
+]
