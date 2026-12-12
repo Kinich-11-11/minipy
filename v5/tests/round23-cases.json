@@ -1,0 +1,212 @@
+[
+  {
+    "group": "closure",
+    "case_id": "closure-1",
+    "source": "new-differential",
+    "name": "C11 single-pass generator handoff",
+    "code": "def tickets(start, count):\n    for i in range(count):\n        yield start + i\n\ndef split_first(stream):\n    cursor = iter(stream)\n    print(\"same cursor:\", cursor is stream)\n    head = next(cursor)\n    return head, list(stream)\n\nseq = tickets(40, 4)\nprint(split_first(seq))\nprint(next(seq, \"end\"))\n"
+  },
+  {
+    "group": "closure",
+    "case_id": "closure-2",
+    "source": "new-differential",
+    "name": "C21 reentrant callback during generator execution",
+    "code": "def service(callback):\n    try:\n        callback()\n    except ValueError as exc:\n        yield str(exc)\n    yield \"ready\"\n\ndef read_again():\n    return next(channel)\n\nchannel = service(read_again)\nprint(next(channel))\nprint(next(channel))\nprint(next(channel, \"finished\"))\n"
+  },
+  {
+    "group": "closure",
+    "case_id": "closure-3",
+    "source": "new-differential",
+    "name": "C22 generator diagnostics under suspension",
+    "code": "def records():\n    yield \"first\"\n    yield \"second\"\n\ndef report(source):\n    print(source.__name__, source.gi_running)\n\nstream = records()\nreport(stream)\nprint(next(stream))\nreport(stream)\nprint(list(stream))\nreport(stream)\n"
+  },
+  {
+    "group": "closure",
+    "case_id": "closure-4",
+    "source": "new-differential",
+    "name": "C23 anonymous callback registry labels",
+    "code": "def negate(x):\n    return -x\n\ncallbacks = [negate, lambda x: x * 3, lambda x: x + 7]\nfor fn in callbacks:\n    print(fn.__name__, fn(5))\nprint(callbacks[1] is callbacks[2])\n"
+  },
+  {
+    "group": "closure",
+    "case_id": "closure-5",
+    "source": "new-differential",
+    "name": "C24 positional and keyword default inspection",
+    "code": "def quote(qty, price=5, fee=2, *, discount=1, taxed=True):\n    total = qty * price + fee - discount\n    return total if taxed else total - 1\n\ndef identity(x):\n    return x\n\nprint(quote.__defaults__)\nprint(quote.__kwdefaults__)\nprint(quote(3), quote(3, 7, taxed=False))\nprint(identity.__defaults__, identity.__kwdefaults__)\n"
+  },
+  {
+    "group": "closure",
+    "case_id": "closure-6",
+    "source": "new-differential",
+    "name": "C31 protocol-based consumer and generator completion",
+    "code": "def readings():\n    yield 7\n    yield 11\n    return \"complete\"\n\ndef consume(source):\n    print(source.__next__())\n    print(next(source))\n    try:\n        source.__next__()\n    except StopIteration as exc:\n        print(exc.value)\n\nconsume(readings())\n"
+  },
+  {
+    "group": "objects",
+    "case_id": "objects-1",
+    "source": "new-differential",
+    "name": "obj-empty",
+    "code": "inventory = {'rice': 2}\nview = inventory.items()\nprint(inventory.update())\ninventory['milk'] = 3\nprint(list(view))\n"
+  },
+  {
+    "group": "objects",
+    "case_id": "objects-2",
+    "source": "new-differential",
+    "name": "obj-namespace",
+    "code": "class Parcel:\n    rate = 3\n    def __init__(self, city, weight):\n        self.city = city\n        self.weight = weight\np = Parcel('Rome', 2)\nfields = vars(p)\nprint(fields)\nfields['weight'] = 7\nprint(p.weight * p.rate)\nprint('rate' in fields)\n"
+  },
+  {
+    "group": "objects",
+    "case_id": "objects-3",
+    "source": "new-differential",
+    "name": "obj-overlay",
+    "code": "config = {'mode': 'safe', 'port': 443}\nshared = config\nconfig.update({'port': 8000, 'host': 'localhost'}, port=9000, debug=True)\nprint(shared)\nprint(config is shared)\n"
+  },
+  {
+    "group": "objects",
+    "case_id": "objects-4",
+    "source": "new-differential",
+    "name": "obj-pairs",
+    "code": "translations = {'a': 'x'}\ntranslations.update(['ab', 'bc', 'ca'])\nprint(translations)\nprint(''.join(translations[c] for c in 'cab'))\n"
+  },
+  {
+    "group": "objects",
+    "case_id": "objects-5",
+    "source": "new-differential",
+    "name": "obj-stream",
+    "code": "scores = {'Lee': 4}\nrows = zip(['Eva', 'Lee', 'Eva'], [7, 8, 9])\nscores.update(rows)\nprint(scores)\nprint(list(rows))\n"
+  },
+  {
+    "group": "objects",
+    "case_id": "objects-6",
+    "source": "new-differential",
+    "name": "obj-views",
+    "code": "catalog = {'pen': 5, 'pad': 3}\nkeys = catalog.keys()\nprices = catalog.values()\nrecords = catalog.items()\ncatalog['pen'] = 4\nprint(str(keys))\nprint(repr(prices))\nprint(str(records))\nprint(list(keys))\n"
+  },
+  {
+    "group": "algorithms",
+    "case_id": "algorithms-1",
+    "source": "new-differential",
+    "name": "buckets",
+    "code": "def histogram(events, dt):\n    bins = {}\n    for when in events:\n        tick = int(when // dt)\n        bins[tick] = bins.get(tick, 0) + 1\n    for tick in sorted(bins):\n        print(tick, bins[tick])\n\nevents = [0.01, 0.09, 0.1, 0.91, 1, 1.01, 1.9, 2, 2.01, 3]\nhistogram(events, 0.1)\nhistogram(events, 0.2)\n"
+  },
+  {
+    "group": "algorithms",
+    "case_id": "algorithms-2",
+    "source": "new-differential",
+    "name": "rolls",
+    "code": "def cut(rolls, size):\n    count = 0\n    scrap = 0.0\n    for length in rolls:\n        pieces, remainder = divmod(length, size)\n        count += int(pieces)\n        scrap += remainder\n    return count, round(scrap, 6)\n\nrolls = [5, 1.1, 2.4, 9, 7, 3]\nfor size in [0.1, 0.2, 0.25, 0.4]:\n    print(size, cut(rolls, size))\n"
+  },
+  {
+    "group": "algorithms",
+    "case_id": "algorithms-3",
+    "source": "new-differential",
+    "name": "wave",
+    "code": "def signal(period, n):\n    data = []\n    for i in range(1, n + 1):\n        factor = pow(period, -i)\n        data.append(factor)\n    return data\n\nfor period in [-1, 1, 2, -2]:\n    print(signal(period, 5))\n"
+  },
+  {
+    "group": "algorithms",
+    "case_id": "algorithms-4",
+    "source": "new-differential",
+    "name": "poly",
+    "code": "def polynomial(x, powers):\n    terms = []\n    for exponent in powers:\n        terms.append(x ** exponent)\n    return terms, sum(terms)\n\npowers = [0.0, 1.0, 2.0, 3.0, 4.0]\nfor x in [-3, 0, 2, 4]:\n    print(x, polynomial(x, powers))\n"
+  },
+  {
+    "group": "algorithms",
+    "case_id": "algorithms-5",
+    "source": "new-differential",
+    "name": "residue",
+    "code": "def count_allowed(exponents, modulus):\n    good = 0\n    invalid = 0\n    for k in exponents:\n        try:\n            value = pow(3, k, modulus)\n        except TypeError:\n            invalid += 1\n        else:\n            good += value\n    return good, invalid\n\nitems = [2, 3.0, 4, 5, 1.5, 6.0]\nprint(count_allowed(items, 17))\nprint(count_allowed(items, 7))\n"
+  },
+  {
+    "group": "algorithms",
+    "case_id": "algorithms-6",
+    "source": "new-differential",
+    "name": "bigmod",
+    "code": "def ladder(a, m):\n    residues = []\n    for k in [3, 11, 17, 33]:\n        residues.append(pow(a, k, m))\n    return residues\n\nm = 10 ** 24 + 7\nprint(ladder(5, m))\nprint(ladder(13, m))\n"
+  },
+  {
+    "group": "syntax",
+    "case_id": "syntax-1",
+    "source": "new-differential",
+    "name": "SYN-1 packet assembly",
+    "code": "def packet(prefix, payload):\n    framed = [*prefix, len(payload), *payload, 255]\n    return (0, *framed)\nprint(packet([1, 4], [9, 16]))\nprint(packet([], []))\nprint([*'OK', *range(3)])"
+  },
+  {
+    "group": "syntax",
+    "case_id": "syntax-2",
+    "source": "new-differential",
+    "name": "SYN-2 layered settings",
+    "code": "defaults = {'theme':'blue','size':5}\ncustom = {'size':8}\noptions = {**defaults, **custom, 'port': 10}\nprint(options)\nprint({**custom, **defaults})\nprint(defaults)"
+  },
+  {
+    "group": "syntax",
+    "case_id": "syntax-3",
+    "source": "new-differential",
+    "name": "SYN-3 release intermediate names",
+    "code": "left, right, scale = 3, 7, 4\nresult = (left + right) * scale\ndel left, right\nprint(result, scale)\ntry:\n    print(right)\nexcept NameError:\n    print('released')"
+  },
+  {
+    "group": "syntax",
+    "case_id": "syntax-4",
+    "source": "new-differential",
+    "name": "SYN-4 typed bill",
+    "code": "qty: int = 10\ncost: float = 1.25\nitems: list[int] = [qty, 2]\nprint(sum(items) * cost)"
+  },
+  {
+    "group": "syntax",
+    "case_id": "syntax-5",
+    "source": "new-differential",
+    "name": "SYN-5 diagnostic fields",
+    "code": "item = 'apple'\nprice = 4\nqty = 7\nprint(f'{item=} {price * qty = }')\nprint(f'{qty=:03d}')"
+  },
+  {
+    "group": "syntax",
+    "case_id": "syntax-6",
+    "source": "new-differential",
+    "name": "SYN-6 bitmask decoder",
+    "code": "masks = [0xFF_00, 0b1111_0000, 0o1_77]\nvalue = 0xAB_CD\nfor mask in masks:\n    print(mask, value & mask)"
+  },
+  {
+    "group": "builtins",
+    "case_id": "builtins-1",
+    "source": "new-differential",
+    "name": "R23B1 identifier filter",
+    "code": "for key in ['team_2', '2team', '_', '中国', 'A-B', '', 'class', 'é']:\n    if key.isidentifier():\n        print(key)"
+  },
+  {
+    "group": "builtins",
+    "case_id": "builtins-2",
+    "source": "new-differential",
+    "name": "R23B2 decimal PIN count",
+    "code": "count=0\nfor pin in ['1234','0042','0.01','12²3','２３４５','٠١٢٣','']:\n    if pin.isdecimal():\n        count += 1\nprint(count)"
+  },
+  {
+    "group": "builtins",
+    "case_id": "builtins-3",
+    "source": "new-differential",
+    "name": "R23B3 extended numeric scanner",
+    "code": "for token in ['Ⅲ', '½', '四', '¹²', 'zero', '0.5', '', '0']:\n    print(token.isnumeric())"
+  },
+  {
+    "group": "builtins",
+    "case_id": "builtins-4",
+    "source": "new-differential",
+    "name": "R23B4 title labels",
+    "code": "labels=['New York','iPhone','The 3Rd','ABC','New-York', '123', 'ǅuro', 'École', '']\nfor label in labels:\n    if label.istitle():\n        print(label)"
+  },
+  {
+    "group": "builtins",
+    "case_id": "builtins-5",
+    "source": "new-differential",
+    "name": "R23B5 ASCII route",
+    "code": "for field in ['','ID-1','café','上海','😀','\\t']:\n    if field.isascii():\n        print('local')\n    else:\n        print('utf8')"
+  },
+  {
+    "group": "builtins",
+    "case_id": "builtins-6",
+    "source": "new-differential",
+    "name": "R23B6 printable log fields",
+    "code": "log=['OK', '', 'x\\ny','A B','\\t','⚽', 'a b']\nfor entry in log:\n    print(entry.isprintable())"
+  }
+]

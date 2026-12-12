@@ -1,0 +1,188 @@
+[
+  {
+    "name": "comparison lazy evaluates middle only once",
+    "code": "def step(a):\n    a[0] += 1\n    return a[0]\ndef f(a,n):\n    dummy=sum(x for x in range(0))\n    return n < step(a) < step(a) + 1\na=[1]\nprint(f(a,3),a)\nprint(f(a,0),a)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "not in list is case-sensitive",
+    "code": "def f(a):\n    dummy=sum(x for x in range(0))\n    return 'A' not in a, 'a' not in a\nprint(f(['a','b']))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "equal chains and Boolean combinations",
+    "code": "def f(a):\n    d=sum(x for x in range(0))\n    return a[0] == a[1] == a[2] and 0 < a[0] < 10\nprint(f([4,4,4]), f([4,3,3]), f([12,12,12]))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "numeric extrema preserve type and ties",
+    "code": "def f(data):\n    extras = sum(x for x in range(0))\n    return (min(data), max(data), min(range(-5,4)), max(range(4,-5,-1)))\nprint(f([True,1.0,-4,8.5]))\nprint(f([1,True,1.0]))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "numeric text compares case and membership",
+    "code": "def f(values):\n    extras = sum(x for x in range(0))\n    return ('x' in values, 'y' in values, 'A' == 'a', 'A' < 'a')\nprint(f(['X','y']))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "empty extrema falls back",
+    "code": "def f(data):\n    extras = sum(x for x in range(0))\n    return min(data)\ntry:\n    print(f([]))\nexcept ValueError:\n    print('empty')\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "replacement min is not optimized as builtin",
+    "code": "def min(data):\n    return 800\ndef f(data):\n    extras = sum(x for x in range(0))\n    return min(data)\nprint(f([2,3]))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "conditional continue and floor",
+    "code": "def f(seq):\n    a = sum(x for x in range(2))\n    for value in seq:\n        if value == 3 or value == 7:\n            continue\n        a += value // 2\n    return a\nprint(f([1,2,3,4,5,6,7,8]))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "lazy operand value and division guards",
+    "code": "def f(x):\n    a = sum(v for v in range(1))\n    return (x and (10 // x)) or 99\nprint(f(0), f(2), f(-3))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "nested loop continue targets",
+    "code": "def f(n):\n    a = sum(x for x in range(1))\n    for i in range(n):\n        if i == 2:\n            continue\n        for j in range(n):\n            if j == 3:\n                continue\n            a += i * j\n    return a\nprint(f(5))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "positive and negative signed floor",
+    "code": "def f(x,y):\n    a = sum(t for t in range(1))\n    return x // y + a\nprint(f(5,3), f(5,-3), f(-5,3), f(-5,-3))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "guarded numeric round and ties",
+    "code": "def f(x,n):\n    unused=sum(k for k in range(0))\n    return (round(x), round(x,n))\nprint(f(1.23456,4), f(-4.98765,3), f(12345,-2), f(2.675,2),f(1.25,1),f(-0.001,2))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "guarded integer and signed ties",
+    "code": "def f(x):\n    unused=sum(k for k in range(0))\n    return (round(x),round(x,0),round(x,3))\nprint(f(2.5),f(3.5),f(-3.5),f(7))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "dynamic round override",
+    "code": "def round(x,y):\n    return 900\ndef f(x):\n    unused=sum(k for k in range(0))\n    return round(x,2)\nprint(f(2.01))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "enumerate and concatenate",
+    "code": "def f(left, right):\n    combined = left + right\n    base = sum(x for x in range(2))\n    for i, value in enumerate(combined):\n        base += i * value\n    return base\nprint(f([4,7],[3,9]))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "enumerate local shadow",
+    "code": "def custom(seq):\n    return [(3, 9), (4, 8)]\ndef f(seq):\n    enumerate = custom\n    base = sum(x for x in range(2))\n    for i, value in enumerate(seq):\n        base += i * value\n    return base\nprint(f([1, 2]))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "enumerate same target",
+    "code": "def f(seq):\n    base = sum(x for x in range(2))\n    for value, value in enumerate(seq):\n        base += value\n    return base\nprint(f([10,20]))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "nested sequence references",
+    "code": "def f(seq):\n    a = seq + [[9]]\n    base = sum(x for x in range(2))\n    a[0][0] = 4\n    return base + seq[0][0]\nprint(f([[1]]))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "string list and join",
+    "code": "def f(a):\n    dummy=sum(x for x in range(0))\n    chars=list(a)\n    chars[0]=a[-1]\n    return '/'.join(chars) + a[1]\nprint(f('A😀z'))\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "transactional single receiver",
+    "code": "class R:\n    def __init__(self):\n        self.state = 3\n    def next(self):\n        self.state += 1\n        return self.state\ndef f(obj):\n    let = list('ab')\n    for i in range(2):\n        let[i] = '0123456789'[obj.next()]\n    return ''.join(let)\nr=R()\nprint(f(r),r.state)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "second instance falls back without doubled writes",
+    "code": "class R:\n    def __init__(self):\n        self.state = 3\n    def next(self):\n        self.state += 1\n        return self.state\ndef f(obj, other):\n    let=list('ab')\n    for i in range(2):\n        let[i] = '0123456789'[obj.next() + other.next() - 4]\n    return ''.join(let)\na=R()\nb=R()\nprint(f(a,b), a.state, b.state)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "guarded shared list writeback",
+    "code": "def f(a,b):\n    for i in range(2):\n        a[i] += 1\n    return sum(b)\nx=[3,4]\ny=x\nprint(f(x,y), x, y)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "guarded nested row writeback",
+    "code": "def f(a):\n    for i in range(2):\n        a[i][0] += 1\n    return sum(a[0])\nr=[3,4]\nx=[r,[8,9]]\nprint(f(x), x, r)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "two separate equal lists",
+    "code": "def f(a,b):\n    for i in range(2):\n        a[i] += 1\n    return sum(b)\nx=[3,4]\ny=[3,4]\nprint(f(x,y), x, y)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "return keeps existing alias",
+    "code": "def f(a):\n    for i in range(2):\n        a[i] += 1\n    temp = sum(a)\n    return a\nx=[3,4]\ny=f(x)\ny[0]=9\nprint(x, y)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "fall back after error without double mutation",
+    "code": "def f(a):\n    for i in range(2):\n        a[i] += 1\n    return sum(a) // 0\nx=[3,4]\ntry:\n    f(x)\nexcept ZeroDivisionError:\n    print(x)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "affine",
+    "code": "class RNG:\n    def __init__(self, seed):\n        self.state = seed\n\n    def next_value(self):\n        self.state = (self.state * 1664525 + 1013904223) % 4294967296\n        return self.state\n\n    def random(self):\n        return self.next_value() / 4294967296.0\n\n    def below(self, bound):\n        return self.next_value() % bound\n\n\nrng=RNG(19)\na=[2,3,4]\nprint(rng.random(), rng.below(8),rng.below(len(a)),rng.state)\n",
+    "stdout": "0.24343146895989776 5 2 3560488952",
+    "group": "r22-boundary"
+  },
+  {
+    "code": "TARGET='aaBC'\ndef count(s):\n    return sum(1 for a,b in zip(s,TARGET) if a == b)\nprint(count('aAbC'))",
+    "name": "pairs.json #1",
+    "group": "r22-boundary"
+  },
+  {
+    "code": "def weighted(x):\n    return sum((i+1)*v for i,v in enumerate(x))\nprint(weighted([1,2,3]))",
+    "name": "pairs.json #2",
+    "group": "r22-boundary"
+  },
+  {
+    "code": "XS=[1,2,3]\nYS=[2,3,4]\ndef err(model):\n    a,b=model\n    total=0.0\n    for x,y in zip(XS,YS):\n        total += x*a+b-y\n    return total\nprint(err((2,0)))",
+    "name": "pairs.json #3",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "module loop publishing",
+    "code": "a=[[1,2],[3,4]]\nfor i in range(120):\n    for pair in a:\n        pair[0] += 1\nprint(a,i,pair)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "module fallback once",
+    "code": "a=[0]\nfor i in range(102):\n    a[0] += 1\n    if i == 100:\n        print(a[0])\nprint(a)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "module for else",
+    "code": "x=0\nfor i in range(101):\n    x+=i\nelse:\n    x+=5\nprint(x)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "module slice",
+    "code": "a=[1,2,3,4]\nfor i in range(100):\n    b=a[1:3]\n    b[0]+=1\nprint(a,b)\n",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "global rebound between calls",
+    "code": "g=[1,2]\ndef f(n):\n    x=0\n    for i in range(n):\n        x += g[i]\n    return x\nprint(f(2))\ng=[7,8]\nprint(f(2))",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "negative base real square",
+    "code": "def f(a):\n    v=0.0\n    for i in range(2):\n        v += a**2\n    return v\nprint(f(-2.5))",
+    "group": "r22-boundary"
+  },
+  {
+    "name": "nested lazy conditionals",
+    "code": "def f(n):\n    v=0.0\n    for i in range(n):\n        v += 1 if i==0 else 2 if i < 3 else 1/i\n    return v\nprint(f(4))",
+    "group": "r22-boundary"
+  }
+]
