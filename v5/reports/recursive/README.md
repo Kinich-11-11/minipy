@@ -1,0 +1,7 @@
+# MiniPy 递归改进记录
+
+每轮六个方向，各 50 个复杂综合程序。用 MiniPy 的 RUN 路径对照 CPython；失败、未完成和回归单列。
+
+| 轮次 | 验证结果及源码 | 构建 |
+|---|---|---|
+| 01 | [报告及验证包](cycle01/README.md) | [Round 38 SB3](../../../MiniPy_v5.4_round38_turtle.sb3) |
