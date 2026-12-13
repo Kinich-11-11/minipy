@@ -25,3 +25,4 @@
 | 19 | [报告及验证包](cycle19/README.md) | [Round 56 SB3](../../../MiniPy_v5.4_round56_turtle.sb3) |
 | 20 | [报告及验证包](cycle20/README.md) | [Round 57 SB3](../../../MiniPy_v5.4_round57_turtle.sb3) |
 | 21 | [报告及验证包](cycle21/README.md) | [Round 58 SB3](../../../MiniPy_v5.4_round58_turtle.sb3) |
+| 22 | [报告及验证包](cycle22/README.md) | [Round 59 SB3](../../../MiniPy_v5.4_round59_turtle.sb3) |
