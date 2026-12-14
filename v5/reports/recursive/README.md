@@ -92,3 +92,4 @@
 | 86 | [报告及验证包](cycle86/README.md) | [Round 123 SB3](../../../MiniPy_v5.4_round123_turtle.sb3) |
 | 87 | [报告及验证包](cycle87/README.md) | [Round 124 SB3](../../../MiniPy_v5.4_round124_turtle.sb3) |
 | 88 | [报告及验证包](cycle88/README.md) | [Round 125 SB3](../../../MiniPy_v5.4_round125_turtle.sb3) |
+| 89 | [报告及验证包](cycle89/README.md) | [Round 126 SB3](../../../MiniPy_v5.4_round126_turtle.sb3) |
