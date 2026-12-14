@@ -85,3 +85,4 @@
 | 79 | [报告及验证包](cycle79/README.md) | [Round 116 SB3](../../../MiniPy_v5.4_round116_turtle.sb3) |
 | 80 | [报告及验证包](cycle80/README.md) | [Round 117 SB3](../../../MiniPy_v5.4_round117_turtle.sb3) |
 | 81 | [报告及验证包](cycle81/README.md) | [Round 118 SB3](../../../MiniPy_v5.4_round118_turtle.sb3) |
+| 82 | [报告及验证包](cycle82/README.md) | [Round 119 SB3](../../../MiniPy_v5.4_round119_turtle.sb3) |
