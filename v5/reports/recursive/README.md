@@ -44,3 +44,4 @@
 | 38 | [报告及验证包](cycle38/README.md) | [Round 75 SB3](../../../MiniPy_v5.4_round75_turtle.sb3) |
 | 39 | [报告及验证包](cycle39/README.md) | [Round 76 SB3](../../../MiniPy_v5.4_round76_turtle.sb3) |
 | 40 | [报告及验证包](cycle40/README.md) | [Round 77 SB3](../../../MiniPy_v5.4_round77_turtle.sb3) |
+| 41 | [报告及验证包](cycle41/README.md) | [Round 78 SB3](../../../MiniPy_v5.4_round78_turtle.sb3) |
