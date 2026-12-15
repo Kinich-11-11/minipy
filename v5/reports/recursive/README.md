@@ -106,3 +106,4 @@
 | 100 | [报告及验证包](cycle100/README.md) | [Round 137 SB3](../../../MiniPy_v5.4_round137_turtle.sb3) |
 | 101 | [报告及验证包](cycle101/README.md) | [Round 138 SB3](../../../MiniPy_v5.4_round138_turtle.sb3) |
 | 102 | [报告及验证包](cycle102/README.md) | [Round 139 SB3](../../../MiniPy_v5.4_round139_turtle.sb3) |
+| 103 | [报告及验证包](cycle103/README.md) | [Round 140 SB3](../../../MiniPy_v5.4_round140_turtle.sb3) |
