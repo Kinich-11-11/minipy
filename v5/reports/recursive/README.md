@@ -148,3 +148,4 @@
 | 142 | [报告及验证包](cycle142/README.md) | [Round 179 SB3](../../../MiniPy_v5.4_round179_turtle.sb3) |
 | 143 | [报告及验证包](cycle143/README.md) | [Round 180 SB3](../../../MiniPy_v5.4_round180_turtle.sb3) |
 | 144 | [报告及验证包](cycle144/README.md) | [Round 181 SB3](../../../MiniPy_v5.4_round181_turtle.sb3) |
+| 145 | [报告及验证包](cycle145/README.md) | [Round 182 SB3](../../../MiniPy_v5.4_round182_turtle.sb3) |
