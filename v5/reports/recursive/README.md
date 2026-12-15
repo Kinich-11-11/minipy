@@ -136,3 +136,4 @@
 | 130 | [报告及验证包](cycle130/README.md) | [Round 167 SB3](../../../MiniPy_v5.4_round167_turtle.sb3) |
 | 131 | [报告及验证包](cycle131/README.md) | [Round 168 SB3](../../../MiniPy_v5.4_round168_turtle.sb3) |
 | 132 | [报告及验证包](cycle132/README.md) | [Round 169 SB3](../../../MiniPy_v5.4_round169_turtle.sb3) |
+| 133 | [报告及验证包](cycle133/README.md) | [Round 170 SB3](../../../MiniPy_v5.4_round170_turtle.sb3) |
