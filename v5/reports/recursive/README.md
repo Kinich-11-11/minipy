@@ -205,3 +205,4 @@
 | 199 | [报告及验证包](cycle199/README.md) | [Round 236 SB3](../../../MiniPy_v5.4_round236_turtle.sb3) |
 | 200 | [报告及验证包](cycle200/README.md) | [Round 237 SB3](../../../MiniPy_v5.4_round237_turtle.sb3) |
 | 201 | [报告及验证包](cycle201/README.md) | [MiniPy v5.5 SB3](../../../MiniPy_v5.5.sb3) |
+| 202 | [报告及验证包](cycle202/README.md) | [MiniPy v5.6 SB3](../../../MiniPy_v5.6.sb3) |
