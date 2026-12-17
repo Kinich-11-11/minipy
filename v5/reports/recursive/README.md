@@ -215,3 +215,4 @@
 | 209 | [报告及验证包](cycle209/README.md) | [MiniPy v5.13 SB3](../../../MiniPy_v5.13.sb3) |
 | 210 | [报告及验证包](cycle210/README.md) | [MiniPy v5.14 SB3](../../../MiniPy_v5.14.sb3) |
 | 211 | [报告及验证包](cycle211/README.md) | [MiniPy v5.15 SB3](../../../MiniPy_v5.15.sb3) |
+| 212 | [报告及验证包](cycle212/README.md) | [MiniPy v5.16 SB3](../../../MiniPy_v5.16.sb3) |
