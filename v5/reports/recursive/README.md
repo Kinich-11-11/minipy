@@ -220,3 +220,4 @@
 | 214 | [报告及验证包](cycle214/README.md) | [MiniPy v5.18 SB3](../../../MiniPy_v5.18.sb3) |
 | 215 | [报告及验证包](cycle215/README.md) | [MiniPy v5.19 SB3](../../../MiniPy_v5.19.sb3) |
 | 216 | [报告及验证包](cycle216/README.md) | [MiniPy v5.20 SB3](../../../MiniPy_v5.20.sb3) |
+| 217 | [报告及验证包](cycle217/README.md) | [MiniPy v5.21 SB3](../../../MiniPy_v5.21.sb3) |
