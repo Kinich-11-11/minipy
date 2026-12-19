@@ -235,3 +235,4 @@
 | 229 | [Report and verification bundle](cycle229/README.md) | [MiniPy v5.33 SB3](../../../MiniPy_v5.33.sb3) |
 | 230 | [Report and verification bundle](cycle230/README.md) | [MiniPy v5.34 SB3](../../../MiniPy_v5.34.sb3) |
 | 231 | [Report and verification bundle](cycle231/README.md) | [MiniPy v5.35 SB3](../../../MiniPy_v5.35.sb3) |
+| 232 | [Report and verification bundle](cycle232/README.md) | [MiniPy v5.36 SB3](../../../MiniPy_v5.36.sb3) |
