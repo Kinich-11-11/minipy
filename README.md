@@ -1,6 +1,6 @@
 # MiniPy 介绍
 
-**最新版：[MiniPy v5.31（Turtle）](MiniPy_v5.31.sb3)**。保留 Turtle 画板。见 [第 227 轮报告与验收环境说明](v5/reports/recursive/cycle227/README.md) 和 [Turtle 历史版本](v5/reports/turtle.md)。
+**最新版：[MiniPy v5.32（Turtle）](MiniPy_v5.32.sb3)**。保留 Turtle 画板。见 [第 228 轮报告与验收环境说明](v5/reports/recursive/cycle228/README.md) 和 [Turtle 历史版本](v5/reports/turtle.md)。
 
 > **一句话**：MiniPy 是一个**完全用 Scratch 3 积木写成的 Python 子集解释器 + 迷你 IDE**。一个 `.sb3` 文件，打开就能写代码、运行、单步、看变量和控制台；不需要 Node、Python、自定义扩展或外部服务。
 >
