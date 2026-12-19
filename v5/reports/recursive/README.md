@@ -230,3 +230,4 @@
 | 224 | [报告及验证包](cycle224/README.md) | [MiniPy v5.28 SB3](../../../MiniPy_v5.28.sb3) |
 | 225 | [报告及验证包（优化 TurboWarp 验收）](cycle225/README.md) | [MiniPy v5.29 SB3](../../../MiniPy_v5.29.sb3) |
 | 226 | [Report and verification bundle](cycle226/README.md) | [MiniPy v5.30 SB3](../../../MiniPy_v5.30.sb3) |
+| 227 | [Report and verification bundle](cycle227/README.md) | [MiniPy v5.31 SB3](../../../MiniPy_v5.31.sb3) |
