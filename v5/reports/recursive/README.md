@@ -274,3 +274,4 @@
 | 268 | [Report and verification bundle](cycle268/README.md) | [MiniPy v5.72 SB3](../../../MiniPy_v5.72.sb3) |
 | 269 | [Report and verification bundle](cycle269/README.md) | [MiniPy v5.73 SB3](../../../MiniPy_v5.73.sb3) |
 | 270 | [Report and verification bundle](cycle270/README.md) | [MiniPy v5.74 SB3](../../../MiniPy_v5.74.sb3) |
+| 271 | [Report and verification bundle](cycle271/README.md) | [MiniPy v5.75 SB3](../../../MiniPy_v5.75.sb3) |
