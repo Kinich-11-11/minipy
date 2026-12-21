@@ -287,3 +287,4 @@
 | 281 | [Report and verification bundle](cycle281/README.md) | [MiniPy v5.85 SB3](../../../MiniPy_v5.85.sb3) |
 | 282 | [Report and verification bundle](cycle282/README.md) | [MiniPy v5.86 SB3](../../../MiniPy_v5.86.sb3) |
 | 283 | [Report and verification bundle](cycle283/README.md) | [MiniPy v5.87 SB3](../../../MiniPy_v5.87.sb3) |
+| 284 | [Report and verification bundle](cycle284/README.md) | [MiniPy v5.88 SB3](../../../MiniPy_v5.88.sb3) |
