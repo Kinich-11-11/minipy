@@ -256,3 +256,4 @@
 | 250 | [Report and verification bundle](cycle250/README.md) | [MiniPy v5.54 SB3](../../../MiniPy_v5.54.sb3) |
 | 251 | [Report and verification bundle](cycle251/README.md) | [MiniPy v5.55 SB3](../../../MiniPy_v5.55.sb3) |
 | 252 | [Report and verification bundle](cycle252/README.md) | [MiniPy v5.56 SB3](../../../MiniPy_v5.56.sb3) |
+| 253 | [Report and verification bundle](cycle253/README.md) | [MiniPy v5.57 SB3](../../../MiniPy_v5.57.sb3) |
