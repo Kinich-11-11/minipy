@@ -316,3 +316,4 @@
 | 310 | [Report and verification bundle](cycle310/README.md) | [MiniPy v5.114 SB3](../../../MiniPy_v5.114.sb3) |
 | 311 | [Report and verification bundle](cycle311/README.md) | [MiniPy v5.115 SB3](../../../MiniPy_v5.115.sb3) |
 | 312 | [Report and verification bundle](cycle312/README.md) | [MiniPy v5.116 SB3](../../../MiniPy_v5.116.sb3) |
+| 313 | [Report and verification bundle](cycle313/README.md) | [MiniPy v5.117 SB3](../../../MiniPy_v5.117.sb3) |
