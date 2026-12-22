@@ -309,3 +309,4 @@
 | 303 | [Report and verification bundle](cycle303/README.md) | [MiniPy v5.107 SB3](../../../MiniPy_v5.107.sb3) |
 | 304 | [Report and verification bundle](cycle304/README.md) | [MiniPy v5.108 SB3](../../../MiniPy_v5.108.sb3) |
 | 305 | [Report and verification bundle](cycle305/README.md) | [MiniPy v5.109 SB3](../../../MiniPy_v5.109.sb3) |
+| 306 | [Report and verification bundle](cycle306/README.md) | [MiniPy v5.110 SB3](../../../MiniPy_v5.110.sb3) |
