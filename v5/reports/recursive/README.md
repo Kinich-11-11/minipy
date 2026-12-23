@@ -360,3 +360,4 @@
 | 354 | [Report and verification bundle](cycle354/README.md) | [MiniPy v5.158 SB3](../../../MiniPy_v5.158.sb3) |
 | 355 | [Report and verification bundle](cycle355/README.md) | [MiniPy v5.159 SB3](../../../MiniPy_v5.159.sb3) |
 | 356 | [Report and verification bundle](cycle356/README.md) | [MiniPy v5.160 SB3](../../../MiniPy_v5.160.sb3) |
+| 357 | [Report and verification bundle](cycle357/README.md) | [MiniPy v5.161 SB3](../../../MiniPy_v5.161.sb3) |
