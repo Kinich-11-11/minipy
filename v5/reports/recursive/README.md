@@ -383,3 +383,4 @@
 | 377 | [Report and verification bundle](cycle377/README.md) | [MiniPy v5.181 SB3](../../../MiniPy_v5.181.sb3) |
 | 378 | [Report and verification bundle](cycle378/README.md) | [MiniPy v5.182 SB3](../../../MiniPy_v5.182.sb3) |
 | 379 | [Report and verification bundle](cycle379/README.md) | [MiniPy v5.183 SB3](../../../MiniPy_v5.183.sb3) |
+| 380 | [Report and verification bundle](cycle380/README.md) | [MiniPy v5.184 SB3](../../../MiniPy_v5.184.sb3) |
